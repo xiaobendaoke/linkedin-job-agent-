@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/spec/main/schema.json",
+  "name": "linkedin-job-agent",
+  "version": "1.0.0",
+  "description": "领英外企实习搜索与半自动投递 Skill - 通过浏览器自动化完成简历解析、岗位搜索、AI 匹配评分、Easy Apply 和官网投递",
+
+  "author": {
+    "name": "opencode-user"
+  },
+
+  "license": "MIT-0",
+
+  "categories": [
+    "job-search",
+    "linkedin",
+    "career",
+    "automation",
+    "web-scraping"
+  ],
+
+  "keywords": [
+    "linkedin",
+    "job-search",
+    "internship",
+    "easy-apply",
+    "career",
+    "resume-parser",
+    "job-application"
+  ],
+
+  "runtime": {
+    "type": "skill",
+    "entry_point": "SKILL.md",
+    "min_runtime_version": "1.0.0"
+  },
+
+  "dependencies": {
+    "required": [
+      {
+        "name": "browser",
+        "version": ">=1.0.0",
+        "description": "浏览器自动化（Playwright MCP）",
+        "reason": "用于访问 LinkedIn 和公司官网进行搜索和投递操作"
+      }
+    ],
+    "optional": []
+  },
+
+  "system_requirements": {
+    "os": ["linux", "macos", "windows"],
+    "python": ">=3.8",
+    "dependencies": ["python-docx"]
+  },
+
+  "permissions": {
+    "filesystem": {
+      "read": [
+        "${skill_dir}/references/*"
+      ],
+      "write": [
+        "${skill_dir}/sessions/*"
+      ]
+    },
+    "network": {
+      "domains": [
+        {
+          "host": "www.linkedin.com",
+          "protocol": "https",
+          "reason": "领英主站 - 搜索和投递岗位"
+        },
+        {
+          "host": "linkedin.com",
+          "protocol": "https",
+          "reason": "领英主站"
+        },
+        {
+          "host": "*.linkedin.com",
+          "protocol": "https",
+          "reason": "领英子域名"
+        },
+        {
+          "host": "*.greenhouse.io",
+          "protocol": "https",
+          "reason": "Greenhouse ATS 投递系统"
+        },
+        {
+          "host": "*.lever.co",
+          "protocol": "https",
+          "reason": "Lever ATS 投递系统"
+        },
+        {
+          "host": "*.workday.com",
+          "protocol": "https",
+          "reason": "Workday ATS 投递系统"
+        },
+        {
+          "host": "*.myworkdayjobs.com",
+          "protocol": "https",
+          "reason": "Workday 投递系统"
+        },
+        {
+          "host": "*.icims.com",
+          "protocol": "https",
+          "reason": "ICIMS ATS 投递系统"
+        },
+        {
+          "host": "*.smartrecruiters.com",
+          "protocol": "https",
+          "reason": "SmartRecruiters ATS 投递系统"
+        }
+      ],
+      "blocked": [
+        "file://*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ]
+    },
+    "browser": {
+      "allowed_actions": [
+        "navigate",
+        "click",
+        "fill",
+        "type",
+        "evaluate",
+        "snapshot",
+        "select_option",
+        "upload_file",
+        "tabs",
+        "wait_for"
+      ],
+      "restrictions": [
+        "禁止访问本地文件系统 (file://)",
+        "禁止访问 localhost/127.0.0.1",
+        "仅允许访问领英及官方投递系统域名"
+      ]
+    }
+  },
+
+  "security": {
+    "sandbox_recommended": true,
+    "resource_limits": {
+      "cpu": "2.0",
+      "memory": "4G",
+      "max_concurrent_browsers": 1
+    },
+    "warnings": [
+      "本 Skill 依赖 Playwright MCP 进行浏览器自动化",
+      "将访问用户浏览器的 cookies 和登录状态",
+      "可能触发 LinkedIn 的验证码机制",
+      "所有投递操作需用户确认后才执行",
+      "请遵守 LinkedIn 和各个公司官网的服务条款"
+    ]
+  },
+
+  "installation": {
+    "type": "manual",
+    "target_directory": "linkedin-job-agent",
+    "verification": {
+      "files_exist": ["SKILL.md", "AGENTS.md"],
+      "directories_exist": ["references"]
+    }
+  },
+
+  "triggers": [
+    {
+      "type": "keyword",
+      "patterns": [
+        "投递",
+        "实习",
+        "LinkedIn",
+        "领英",
+        "找工作",
+        "外企",
+        "投简历",
+        "求职",
+        "internship",
+        "job search",
+        "linkedin job"
+      ]
+    }
+  ],
+
+  "documentation": {
+    "main": "SKILL.md",
+    "agents": "AGENTS.md"
+  },
+
+  "config": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "max_jobs_per_search": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 200,
+          "description": "每次搜索最多提取的岗位数"
+        },
+        "score_threshold": {
+          "type": "number",
+          "default": 2.5,
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "description": "AI 评分过滤阈值，低于此分不展示"
+        },
+        "resume_filename": {
+          "type": "string",
+          "default": "resume",
+          "description": "简历文件名（不含扩展名），自动匹配 .pdf 或 .docx"
+        }
+      }
+    }
+  },
+
+  "update": {
+    "auto_check": false
+  }
+}

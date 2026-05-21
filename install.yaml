@@ -1,0 +1,104 @@
+# LinkedIn Job Agent Skill - 安装配置
+
+name: linkedin-job-agent
+version: 1.0.0
+description: 领英外企实习搜索与半自动投递 Skill
+
+# 必需的依赖技能
+required_skills:
+  - name: browser
+    version: ">=1.0.0"
+    description: 浏览器自动化（Playwright）
+    required: true
+    reason: 用于访问 LinkedIn、公司官网进行搜索和投递
+
+# 运行时依赖
+runtime_dependencies:
+  system:
+    - python3
+
+  python_packages:
+    - name: python-docx
+      version: ">=0.8.11"
+      reason: 解析 .docx 格式简历文件
+
+# 权限声明
+permissions:
+  filesystem:
+    read:
+      - ./
+      - ./references/
+    write:
+      - ./sessions/
+
+  network:
+    allowed_hosts:
+      - www.linkedin.com
+      - linkedin.com
+      - "*.linkedin.com"
+      - "*.greenhouse.io"
+      - "*.lever.co"
+      - "*.workday.com"
+      - "*.myworkdayjobs.com"
+      - "*.icims.com"
+      - "*.smartrecruiters.com"
+      - "*.bamboohr.com"
+      - "*.jobvite.com"
+      - "*.ashbyhq.com"
+
+  browser:
+    actions:
+      - navigate
+      - click
+      - fill_form
+      - type
+      - evaluate
+      - snapshot
+      - select_option
+      - file_upload
+      - tabs
+      - wait_for
+    restrictions:
+      - "不允许访问 file:// 协议"
+      - "不允许访问 localhost/127.0.0.1"
+      - "仅允许访问领英及官方投递系统域名"
+
+# 安全配置
+security:
+  sandbox:
+    recommended: true
+
+  network_isolation:
+    recommended: true
+
+  resource_limits:
+    cpu: "2.0"
+    memory: "4G"
+    max_concurrent_browsers: 1
+
+# 安装步骤
+installation:
+  method: manual
+  target_dir: linkedin-job-agent
+
+  pre_install:
+    - "检查 python3 是否可用"
+    - "检查 python-docx 是否安装（pip install python-docx）"
+
+  post_install:
+    - "创建 sessions 目录"
+
+  verify:
+    - "检查 SKILL.md 是否存在"
+    - "检查 Playwright MCP 是否在 opencode.jsonc 中启用"
+
+# 更新配置
+updates:
+  auto_check: false
+
+# 作者信息
+author:
+  name: opencode-user
+
+# 许可证
+license: MIT-0

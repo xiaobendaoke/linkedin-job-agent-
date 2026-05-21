@@ -1,0 +1,32 @@
+# Git 忽略规则
+
+# 会话数据（包含投递记录）
+sessions/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# 编辑器
+.vscode/
+.idea/
+*.sublime-*
+
+# 用户简历（隐私敏感）
+resume.pdf
+resume.docx
+*.pdf
+*.docx
+
+# 日志
+*.log
